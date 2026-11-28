@@ -1,0 +1,43 @@
+{
+  "sheet_map_result": {
+    "runtime_seconds": 9.430001955479383e-05
+  },
+  "no_path_result": {
+    "runtime_seconds": 3.1100003980100155e-05
+  },
+  "scaling": {
+    "BFS": {
+      "original": {
+        "runtime_seconds": 8.607599884271621e-05
+      },
+      "scaled_2x": {
+        "runtime_seconds": 0.0003241119999438524
+      },
+      "scaling_ratios": {
+        "runtime_ratio_2x_to_orig": 3.7654166585518385
+      }
+    },
+    "DFS": {
+      "original": {
+        "runtime_seconds": 7.91080016642809e-05
+      },
+      "scaled_2x": {
+        "runtime_seconds": 0.0003486620006151497
+      },
+      "scaling_ratios": {
+        "runtime_ratio_2x_to_orig": 4.407417622490377
+      }
+    },
+    "A*": {
+      "original": {
+        "runtime_seconds": 4.069400019943714e-05
+      },
+      "scaled_2x": {
+        "runtime_seconds": 0.00010974399978294969
+      },
+      "scaling_ratios": {
+        "runtime_ratio_2x_to_orig": 2.6968103220402404
+      }
+    }
+  }
+}

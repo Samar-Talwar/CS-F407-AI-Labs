@@ -89,7 +89,6 @@
   "path_length": 20,
   "num_coordinates": 21,
   "expanded_nodes": 59,
-  "runtime_seconds": 0.0003699000080814585,
   "algorithm": "BFS",
   "message": "Path found"
 }

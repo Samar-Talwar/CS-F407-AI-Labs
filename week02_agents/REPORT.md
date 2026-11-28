@@ -15,7 +15,7 @@ This report documents the architectural design, implementation, empirical evalua
   - **Status:** Path found successfully (`found: true`).
   - **Path Length (Steps):** 20 steps (21 coordinate waypoints).
   - **Nodes Expanded (BFS):** 59 nodes.
-  - **Runtime:** 0.000370 s.
+  - **Runtime:** 0.000094 s (`results/timings.json`).
   - **Optimality Verification:** 20 steps, confirmed identical by an independent Dijkstra shortest-path oracle.
 - **Unsolvable Map Benchmark (6 × 7):**
   - **Status:** Gracefully handled (`found: false`), path length -1, 9 nodes expanded, exit-safe termination without infinite looping or uncaught exceptions.
@@ -86,7 +86,7 @@ When the warehouse dimensions double in both height and width ($2\times$ scale: 
 1. **State Space and Path Length Growth:**
    - On the $2\times$ scaled map, the optimal path length doubles linearly from **20 steps to 40 steps**.
 2. **Exponential / Super-Linear Growth of Uninformed BFS:**
-   - In unguided BFS, the frontier expands uniformly in all directions. Node expansions increased from **59 nodes to 239 nodes** (an expansion ratio of **4.05×**), and runtime increased from **0.00037 s to 0.00097 s** (2.65×).
+   - In unguided BFS, the frontier expands uniformly in all directions. Node expansions increased from **59 nodes to 239 nodes** (an expansion ratio of **4.05×**), and runtime increased from **0.00009 s to 0.00032 s** (3.77×; `results/timings.json`).
    - In large industrial warehouses ($1000 \times 1000 = 10^6$ cells), BFS memory requirements ($O(b^d)$) quickly become prohibitive.
 3. **Transition to Informed Heuristic Search (A\*):**
    - In the $2\times$ experiment, **A\* Search** with an admissible Manhattan distance heuristic $h(n) = |r_n - r_G| + |c_n - c_G|$ required only **56 node expansions** (vs 239 for BFS — a **76.6% reduction in search effort** while guaranteeing identical 40-step optimal path length).
@@ -227,7 +227,7 @@ Breadth-First Search (BFS) was selected as the primary decision engine because:
 **Performance Metrics:**
 - **Path Length:** 20 steps
 - **Nodes Expanded:** 59
-- **Runtime:** 0.000370 s
+- **Runtime:** 0.000094 s (`results/timings.json`)
 - **Independent Dijkstra Oracle Match:** Exactly 20 steps.
 
 ---

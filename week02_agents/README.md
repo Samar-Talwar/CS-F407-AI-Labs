@@ -41,6 +41,7 @@ week02_agents/
 │   ├── no_path_result.json
 │   ├── trivial_cases.json
 │   ├── scaling.json
+│   ├── timings.json         # wall-clock timings separated for byte-identical determinism
 │   └── agent_diagram.png
 ├── CHECKLIST.md         # maps every task / question to file + result key + test
 ├── REPORT.md            # submitted answers using data from results/
@@ -51,17 +52,17 @@ week02_agents/
 
 | Experiment | Algorithm | Path Length | Nodes Expanded | Runtime (s) |
 |---|---|---|---|---|
-| Sheet map (7x21) | BFS | 20 | 59 | 0.000365 |
-| Sheet map (7x21) | A* | 20 | 23 | 0.000163 |
-| Unsolvable (8x7) | BFS | -1 (none) | 9 | ~0.0001 |
+| Sheet map (7x21) | BFS | 20 | 59 | 0.000086 |
+| Sheet map (7x21) | A* | 20 | 23 | 0.000041 |
+| Unsolvable (8x7) | BFS | -1 (none) | 9 | ~0.000031 |
 | Trivial: start==goal | BFS | 0 | 0 | 0 |
 | Trivial: adjacent | BFS | 1 | 3 | ~0.0001 |
 | Trivial: diamond (2 routes) | BFS | 4 | 8 | ~0.0001 |
-| Scaled 2x (14x42) | BFS | 40 | 239 | 0.000967 |
-| Scaled 2x (14x42) | A* | 40 | 56 | 0.000541 |
+| Scaled 2x (14x42) | BFS | 40 | 239 | 0.000324 |
+| Scaled 2x (14x42) | A* | 40 | 56 | 0.000110 |
 
 **Notes**
 - BFS is the agent's primary planner (guarantees shortest path on uniform-cost grids).
 - A* and DFS are comparison baselines only (Task 2 design / Think-About-It scaling).
-- All JSON results contain unrounded floats (e.g., `runtime_seconds` preserved to full float64).
+- All JSON results contain unrounded floats, with wall-clock timings isolated in `results/timings.json` (`runtime_seconds`, `runtime_ratio_2x_to_orig`) so all core result JSONs are byte-identical across runs.
 - No open-source license is added (NOTICE.md governs reuse); every source file starts with the required authorship header.

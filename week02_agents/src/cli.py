@@ -64,14 +64,13 @@ def run_all() -> None:
         "path_length": res.path_length,
         "num_coordinates": len(res.path),
         "expanded_nodes": res.expanded_nodes,
-        "runtime_seconds": res.runtime,
         "algorithm": res.algorithm,
         "message": "Path found" if res.found else "No path exists",
     }
-    with open(RESULTS_DIR / "sheet_map_result.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "sheet_map_result.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(sheet_result_data, f, indent=2)
 
-    with open(RESULTS_DIR / "sheet_map_path.txt", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "sheet_map_path.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(rendered_map + "\n")
 
     # 2. Unsolvable / No-Path Case
@@ -85,11 +84,10 @@ def run_all() -> None:
         "path": res_unsolvable.path,
         "path_length": res_unsolvable.path_length,
         "expanded_nodes": res_unsolvable.expanded_nodes,
-        "runtime_seconds": res_unsolvable.runtime,
         "algorithm": res_unsolvable.algorithm,
         "message": "No path exists" if not res_unsolvable.found else "Path found",
     }
-    with open(RESULTS_DIR / "no_path_result.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "no_path_result.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(no_path_data, f, indent=2)
     print(f"Unsolvable result: found={res_unsolvable.found}, message={no_path_data['message']}")
 
@@ -130,15 +128,32 @@ def run_all() -> None:
         "expanded_nodes": res_diamond.expanded_nodes,
     }
 
-    with open(RESULTS_DIR / "trivial_cases.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_DIR / "trivial_cases.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(trivial_data, f, indent=2)
     print("Trivial cases recorded.")
 
     # 4. Scaling Experiment (Original vs 2x Map: BFS vs DFS vs A*)
     print("\n[4/5] Running Scaling Experiment (Original vs 2x Map for BFS, DFS, A*)...")
     scaling_data = run_scaling_experiment(env)
-    with open(RESULTS_DIR / "scaling.json", "w", encoding="utf-8") as f:
+    scaling_timings = {}
+    for algo_name, bench in scaling_data["benchmarks"].items():
+        scaling_timings[algo_name] = {
+            "original": {"runtime_seconds": bench["original"].pop("runtime_seconds")},
+            "scaled_2x": {"runtime_seconds": bench["scaled_2x"].pop("runtime_seconds")},
+            "scaling_ratios": {
+                "runtime_ratio_2x_to_orig": bench["scaling_ratios"].pop("runtime_ratio_2x_to_orig")
+            },
+        }
+    with open(RESULTS_DIR / "scaling.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(scaling_data, f, indent=2)
+
+    timings_data = {
+        "sheet_map_result": {"runtime_seconds": res.runtime},
+        "no_path_result": {"runtime_seconds": res_unsolvable.runtime},
+        "scaling": scaling_timings,
+    }
+    with open(RESULTS_DIR / "timings.json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump(timings_data, f, indent=2)
 
     for algo in ["BFS", "DFS", "A*"]:
         bench = scaling_data["benchmarks"][algo]
