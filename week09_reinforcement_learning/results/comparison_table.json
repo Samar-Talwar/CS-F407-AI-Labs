@@ -1,0 +1,58 @@
+{
+  "task5_random_vs_greedy_q": {
+    "random_policy": {
+      "episodes": 100,
+      "goal_reached_count": 18,
+      "success_fraction": 0.18,
+      "mean_steps_if_successful": 26.944444444444443,
+      "timeout_count": 82,
+      "timeout_fraction": 0.82,
+      "total_invalid_moves": 986,
+      "mean_invalid_moves": 9.86
+    },
+    "greedy_q_policy": {
+      "goal_reached": true,
+      "steps_to_goal": 4,
+      "timeout": false,
+      "invalid_moves": 0
+    }
+  },
+  "task8_three_controllers": [
+    {
+      "controller": "Q-table, one robot",
+      "budget": "1,500 episodes",
+      "seed": 7,
+      "outcome": "success",
+      "goal_reached": true,
+      "collision": false,
+      "timeout": false,
+      "steps_if_successful": 4,
+      "steps_taken": 4,
+      "invalid_moves": 0
+    },
+    {
+      "controller": "DQN, one robot",
+      "budget": "12,000 steps",
+      "seed": 7,
+      "outcome": "success",
+      "goal_reached": true,
+      "collision": false,
+      "timeout": false,
+      "steps_if_successful": 4,
+      "steps_taken": 4,
+      "invalid_moves": 0
+    },
+    {
+      "controller": "DQN, two robots",
+      "budget": "60,000 steps",
+      "seed": 7,
+      "outcome": "success",
+      "goal_reached": true,
+      "collision": false,
+      "timeout": false,
+      "steps_if_successful": 8,
+      "steps_taken": 8,
+      "invalid_moves": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "label": "non_terminal",
+      "reward": 1.0,
+      "max_next_q": 2.0,
+      "terminated": false,
+      "truncated": false,
+      "q_selected": 0.4000000059604645,
+      "target": 2.9000000953674316
+    },
+    {
+      "label": "terminal",
+      "reward": 5.0,
+      "max_next_q": 2.0,
+      "terminated": true,
+      "truncated": false,
+      "q_selected": 0.4000000059604645,
+      "target": 5.0
+    },
+    {
+      "label": "truncated",
+      "reward": 1.0,
+      "max_next_q": 2.0,
+      "terminated": false,
+      "truncated": true,
+      "q_selected": 0.4000000059604645,
+      "target": 2.9000000953674316
+    }
+  ],
+  "batch_mse_loss": 11.220000267028809,
+  "online_grad_abs_sum": 6.40000057220459,
+  "target_grad_abs_sum": 0.0,
+  "replay_buffer_overflow_len": 5,
+  "replay_sample_shape": [
+    3,
+    25
+  ]
+}

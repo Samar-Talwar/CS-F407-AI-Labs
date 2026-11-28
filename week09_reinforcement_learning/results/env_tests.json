@@ -1,0 +1,257 @@
+{
+  "sheet_cases": [
+    {
+      "start_pos": [
+        0,
+        0
+      ],
+      "action": 0,
+      "action_name": "up",
+      "next_pos": [
+        0,
+        0
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        1,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        1,
+        1
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        2,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        2,
+        2
+      ],
+      "reward": -0.1,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": false,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        2,
+        1
+      ],
+      "action": 4,
+      "action_name": "wait",
+      "next_pos": [
+        2,
+        1
+      ],
+      "reward": -0.1,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": false,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        2,
+        3
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        2,
+        4
+      ],
+      "reward": 10.0,
+      "terminated": true,
+      "truncated": false,
+      "invalid_move": false,
+      "steps": 1
+    }
+  ],
+  "truncation_40_step_case": {
+    "next_pos": [
+      2,
+      0
+    ],
+    "reward": -0.1,
+    "terminated": false,
+    "truncated": true,
+    "steps": 40
+  },
+  "boundary_checks": [
+    {
+      "start_pos": [
+        0,
+        0
+      ],
+      "action": 0,
+      "action_name": "up",
+      "next_pos": [
+        0,
+        0
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        4,
+        4
+      ],
+      "action": 1,
+      "action_name": "down",
+      "next_pos": [
+        4,
+        4
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        2,
+        0
+      ],
+      "action": 2,
+      "action_name": "left",
+      "next_pos": [
+        2,
+        0
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        0,
+        4
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        0,
+        4
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    }
+  ],
+  "obstacle_checks": [
+    {
+      "start_pos": [
+        0,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        0,
+        1
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        1,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        1,
+        1
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        3,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        3,
+        1
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    },
+    {
+      "start_pos": [
+        4,
+        1
+      ],
+      "action": 3,
+      "action_name": "right",
+      "next_pos": [
+        4,
+        1
+      ],
+      "reward": -1.0,
+      "terminated": false,
+      "truncated": false,
+      "invalid_move": true,
+      "steps": 1
+    }
+  ],
+  "obstacles": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ]
+  ]
+}

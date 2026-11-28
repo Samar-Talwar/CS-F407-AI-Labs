@@ -1,0 +1,429 @@
+{
+  "single_robot_qlearning": {
+    "start": [
+      0,
+      0
+    ],
+    "goal": [
+      2,
+      4
+    ],
+    "trajectory": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "actions": [
+      1,
+      1,
+      3,
+      3,
+      3,
+      3
+    ],
+    "action_names": [
+      "down",
+      "down",
+      "right",
+      "right",
+      "right",
+      "right"
+    ],
+    "length": 6,
+    "goal_reached": true,
+    "timeout": false,
+    "invalid_moves": 0,
+    "return": 9.5
+  },
+  "single_robot_dqn": {
+    "start": [
+      0,
+      0
+    ],
+    "goal": [
+      2,
+      4
+    ],
+    "trajectory": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "actions": [
+      3,
+      1,
+      1,
+      3,
+      3,
+      3
+    ],
+    "action_names": [
+      "right",
+      "down",
+      "down",
+      "right",
+      "right",
+      "right"
+    ],
+    "length": 6,
+    "goal_reached": true,
+    "timeout": false,
+    "invalid_moves": 0,
+    "return": 9.5
+  },
+  "two_robot_dqn": {
+    "start_a": [
+      0,
+      0
+    ],
+    "start_b": [
+      4,
+      4
+    ],
+    "goal_a": [
+      2,
+      4
+    ],
+    "goal_b": [
+      2,
+      0
+    ],
+    "trajectory_a": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "trajectory_b": [
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "position_table": [
+      {
+        "step": 0,
+        "pos_a": [
+          0,
+          0
+        ],
+        "pos_b": [
+          4,
+          4
+        ],
+        "action_a": null,
+        "action_b": null,
+        "joint_action": null,
+        "reward": null,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 1,
+        "pos_a": [
+          0,
+          1
+        ],
+        "pos_b": [
+          3,
+          4
+        ],
+        "action_a": "right",
+        "action_b": "up",
+        "joint_action": 15,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 2,
+        "pos_a": [
+          1,
+          1
+        ],
+        "pos_b": [
+          3,
+          3
+        ],
+        "action_a": "down",
+        "action_b": "left",
+        "joint_action": 7,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 3,
+        "pos_a": [
+          1,
+          0
+        ],
+        "pos_b": [
+          2,
+          3
+        ],
+        "action_a": "left",
+        "action_b": "up",
+        "joint_action": 10,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 4,
+        "pos_a": [
+          1,
+          1
+        ],
+        "pos_b": [
+          2,
+          2
+        ],
+        "action_a": "right",
+        "action_b": "left",
+        "joint_action": 17,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 5,
+        "pos_a": [
+          1,
+          0
+        ],
+        "pos_b": [
+          2,
+          1
+        ],
+        "action_a": "left",
+        "action_b": "left",
+        "joint_action": 12,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 6,
+        "pos_a": [
+          1,
+          1
+        ],
+        "pos_b": [
+          2,
+          0
+        ],
+        "action_a": "right",
+        "action_b": "left",
+        "joint_action": 17,
+        "reward": 4.9,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 7,
+        "pos_a": [
+          2,
+          1
+        ],
+        "pos_b": [
+          2,
+          0
+        ],
+        "action_a": "down",
+        "action_b": "wait",
+        "joint_action": 9,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 8,
+        "pos_a": [
+          2,
+          2
+        ],
+        "pos_b": [
+          2,
+          0
+        ],
+        "action_a": "right",
+        "action_b": "up",
+        "joint_action": 15,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 9,
+        "pos_a": [
+          2,
+          3
+        ],
+        "pos_b": [
+          2,
+          0
+        ],
+        "action_a": "right",
+        "action_b": "down",
+        "joint_action": 16,
+        "reward": -0.1,
+        "collision": false,
+        "invalid_moves": 0
+      },
+      {
+        "step": 10,
+        "pos_a": [
+          2,
+          4
+        ],
+        "pos_b": [
+          2,
+          0
+        ],
+        "action_a": "right",
+        "action_b": "left",
+        "joint_action": 17,
+        "reward": 9.9,
+        "collision": false,
+        "invalid_moves": 0
+      }
+    ],
+    "steps": 10,
+    "goal_reached": true,
+    "collision": false,
+    "timeout": false,
+    "invalid_moves": 0,
+    "return": 14.000000000000002
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "qlearning_single_robot": {
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "success_count": 5,
+    "total_runs": 5,
+    "runs": [
+      {
+        "seed": 7,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "train_goal_reached_count": 1334,
+        "train_final_50_success": 1.0
+      },
+      {
+        "seed": 8,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "train_goal_reached_count": 1352,
+        "train_final_50_success": 1.0
+      },
+      {
+        "seed": 9,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "train_goal_reached_count": 1343,
+        "train_final_50_success": 1.0
+      },
+      {
+        "seed": 10,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "train_goal_reached_count": 1327,
+        "train_final_50_success": 1.0
+      },
+      {
+        "seed": 11,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "train_goal_reached_count": 1345,
+        "train_final_50_success": 1.0
+      }
+    ]
+  },
+  "dqn_single_robot": {
+    "seeds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "success_count": 5,
+    "total_runs": 5,
+    "runs": [
+      {
+        "seed": 7,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "completed_episodes": 1350,
+        "train_goal_reached_count": 1244
+      },
+      {
+        "seed": 8,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "completed_episodes": 1464,
+        "train_goal_reached_count": 1382
+      },
+      {
+        "seed": 9,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "completed_episodes": 1369,
+        "train_goal_reached_count": 1274
+      },
+      {
+        "seed": 10,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "completed_episodes": 1449,
+        "train_goal_reached_count": 1364
+      },
+      {
+        "seed": 11,
+        "goal_reached": true,
+        "length": 4,
+        "invalid_moves": 0,
+        "timeout": false,
+        "completed_episodes": 1351,
+        "train_goal_reached_count": 1266
+      }
+    ]
+  },
+  "dqn_two_robot": {
+    "seeds": [
+      7,
+      8,
+      9
+    ],
+    "success_count": 1,
+    "total_runs": 3,
+    "runs": [
+      {
+        "seed": 7,
+        "budget_steps": 60000,
+        "goal_reached": true,
+        "collision": false,
+        "timeout": false,
+        "steps": 8,
+        "invalid_moves": 0,
+        "completed_episodes": 2171,
+        "train_goal_reached_count": 585,
+        "train_collision_count": 646
+      },
+      {
+        "seed": 8,
+        "budget_steps": 60000,
+        "goal_reached": false,
+        "collision": false,
+        "timeout": true,
+        "steps": 40,
+        "invalid_moves": 0,
+        "completed_episodes": 1863,
+        "train_goal_reached_count": 173,
+        "train_collision_count": 617
+      },
+      {
+        "seed": 9,
+        "budget_steps": 60000,
+        "goal_reached": false,
+        "collision": false,
+        "timeout": true,
+        "steps": 40,
+        "invalid_moves": 0,
+        "completed_episodes": 1876,
+        "train_goal_reached_count": 178,
+        "train_collision_count": 640
+      }
+    ],
+    "larger_budget_fallback": null
+  }
+}

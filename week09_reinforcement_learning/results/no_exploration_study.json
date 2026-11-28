@@ -1,0 +1,118 @@
+{
+  "runs": [
+    {
+      "seed": 7,
+      "total_goal_reached": 1497,
+      "total_timeouts": 3,
+      "total_invalid_moves": 15,
+      "final_50_avg_return": 9.700000000000728,
+      "final_50_avg_success": 1.0,
+      "greedy_eval": {
+        "start": [
+          2,
+          0
+        ],
+        "goal": [
+          2,
+          4
+        ],
+        "trajectory": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "actions": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "action_names": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "length": 4,
+        "goal_reached": true,
+        "timeout": false,
+        "invalid_moves": 0,
+        "return": 9.7
+      }
+    },
+    {
+      "seed": 8,
+      "total_goal_reached": 1496,
+      "total_timeouts": 4,
+      "total_invalid_moves": 15,
+      "final_50_avg_return": 9.700000000000728,
+      "final_50_avg_success": 1.0,
+      "greedy_eval": {
+        "start": [
+          2,
+          0
+        ],
+        "goal": [
+          2,
+          4
+        ],
+        "trajectory": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "actions": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "action_names": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "length": 4,
+        "goal_reached": true,
+        "timeout": false,
+        "invalid_moves": 0,
+        "return": 9.7
+      }
+    }
+  ]
+}

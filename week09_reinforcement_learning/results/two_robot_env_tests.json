@@ -1,0 +1,207 @@
+{
+  "four_sheet_predictions": [
+    {
+      "old_a": [
+        2,
+        1
+      ],
+      "old_b": [
+        2,
+        3
+      ],
+      "action_a": "right",
+      "action_b": "left",
+      "next_a": [
+        2,
+        1
+      ],
+      "next_b": [
+        2,
+        3
+      ],
+      "reward": -10.0,
+      "terminated": true,
+      "truncated": false,
+      "collision": true,
+      "same_cell_collision": true,
+      "swap_collision": false,
+      "invalid_moves": 0,
+      "newly_arrived": 0,
+      "goal_reached": false
+    },
+    {
+      "old_a": [
+        2,
+        1
+      ],
+      "old_b": [
+        2,
+        2
+      ],
+      "action_a": "right",
+      "action_b": "left",
+      "next_a": [
+        2,
+        1
+      ],
+      "next_b": [
+        2,
+        2
+      ],
+      "reward": -10.0,
+      "terminated": true,
+      "truncated": false,
+      "collision": true,
+      "same_cell_collision": false,
+      "swap_collision": true,
+      "invalid_moves": 0,
+      "newly_arrived": 0,
+      "goal_reached": false
+    },
+    {
+      "old_a": [
+        2,
+        1
+      ],
+      "old_b": [
+        2,
+        2
+      ],
+      "action_a": "right",
+      "action_b": "right",
+      "next_a": [
+        2,
+        2
+      ],
+      "next_b": [
+        2,
+        3
+      ],
+      "reward": -0.1,
+      "terminated": false,
+      "truncated": false,
+      "collision": false,
+      "same_cell_collision": false,
+      "swap_collision": false,
+      "invalid_moves": 0,
+      "newly_arrived": 0,
+      "goal_reached": false
+    },
+    {
+      "old_a": [
+        2,
+        1
+      ],
+      "old_b": [
+        2,
+        2
+      ],
+      "action_a": "up",
+      "action_b": "wait",
+      "next_a": [
+        1,
+        1
+      ],
+      "next_b": [
+        2,
+        2
+      ],
+      "reward": -0.1,
+      "terminated": false,
+      "truncated": false,
+      "collision": false,
+      "same_cell_collision": false,
+      "swap_collision": false,
+      "invalid_moves": 0,
+      "newly_arrived": 0,
+      "goal_reached": false
+    }
+  ],
+  "goal_robot_stay_no_repeat_reward": {
+    "old_a": [
+      2,
+      4
+    ],
+    "old_b": [
+      2,
+      1
+    ],
+    "action_a": "right",
+    "action_b": "wait",
+    "next_a": [
+      2,
+      4
+    ],
+    "next_b": [
+      2,
+      1
+    ],
+    "reward": -0.1,
+    "terminated": false,
+    "truncated": false,
+    "collision": false,
+    "same_cell_collision": false,
+    "swap_collision": false,
+    "invalid_moves": 0,
+    "newly_arrived": 0,
+    "goal_reached": false
+  },
+  "non_colliding_progress": {
+    "old_a": [
+      2,
+      3
+    ],
+    "old_b": [
+      2,
+      1
+    ],
+    "action_a": "right",
+    "action_b": "right",
+    "next_a": [
+      2,
+      4
+    ],
+    "next_b": [
+      2,
+      2
+    ],
+    "reward": 4.9,
+    "terminated": false,
+    "truncated": false,
+    "collision": false,
+    "same_cell_collision": false,
+    "swap_collision": false,
+    "invalid_moves": 0,
+    "newly_arrived": 1,
+    "goal_reached": false
+  },
+  "obstacle_stay_same_cell_collision": {
+    "old_a": [
+      0,
+      1
+    ],
+    "old_b": [
+      0,
+      0
+    ],
+    "action_a": "right",
+    "action_b": "right",
+    "next_a": [
+      0,
+      1
+    ],
+    "next_b": [
+      0,
+      0
+    ],
+    "reward": -10.0,
+    "terminated": true,
+    "truncated": false,
+    "collision": true,
+    "same_cell_collision": true,
+    "swap_collision": false,
+    "invalid_moves": 1,
+    "newly_arrived": 0,
+    "goal_reached": false
+  }
+}

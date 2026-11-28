@@ -1,0 +1,823 @@
+{
+  "seed": 7,
+  "num_episodes": 100,
+  "start": [
+    2,
+    0
+  ],
+  "goal": [
+    2,
+    4
+  ],
+  "max_steps": 40,
+  "goal_reached_count": 18,
+  "success_fraction": 0.18,
+  "timeout_count": 82,
+  "timeout_fraction": 0.82,
+  "mean_steps_successful": 26.944444444444443,
+  "total_invalid_moves": 986,
+  "mean_invalid_moves": 9.86,
+  "mean_return": -10.820999999999996,
+  "episodes": [
+    {
+      "episode": 0,
+      "return": -16.599999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 1,
+      "return": -12.099999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 2,
+      "return": 2.8000000000000034,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 5,
+      "steps": 28
+    },
+    {
+      "episode": 3,
+      "return": -13.899999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 4,
+      "return": -10.299999999999992,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 5,
+      "return": -12.999999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 6,
+      "return": 4.999999999999999,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 3,
+      "steps": 24
+    },
+    {
+      "episode": 7,
+      "return": -12.999999999999996,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 8,
+      "return": -1.6999999999999975,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 10,
+      "steps": 28
+    },
+    {
+      "episode": 9,
+      "return": -0.5999999999999961,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 8,
+      "steps": 35
+    },
+    {
+      "episode": 10,
+      "return": -11.199999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 11,
+      "return": -12.099999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 12,
+      "return": 3.4000000000000075,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 3,
+      "steps": 40
+    },
+    {
+      "episode": 13,
+      "return": -12.099999999999998,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 14,
+      "return": -12.999999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 15,
+      "return": -10.299999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 16,
+      "return": -14.799999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 17,
+      "return": -12.999999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 18,
+      "return": -14.799999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 19,
+      "return": -9.399999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 6,
+      "steps": 40
+    },
+    {
+      "episode": 20,
+      "return": 1.1000000000000068,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 7,
+      "steps": 27
+    },
+    {
+      "episode": 21,
+      "return": -12.09999999999999,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 22,
+      "return": -17.5,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 23,
+      "return": -16.599999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 24,
+      "return": 9.3,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 0,
+      "steps": 8
+    },
+    {
+      "episode": 25,
+      "return": -11.199999999999992,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 26,
+      "return": -20.200000000000003,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 18,
+      "steps": 40
+    },
+    {
+      "episode": 27,
+      "return": -12.999999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 28,
+      "return": -16.599999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 29,
+      "return": -12.999999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 30,
+      "return": -17.500000000000004,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 31,
+      "return": -17.500000000000004,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 32,
+      "return": -13.899999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 33,
+      "return": -17.5,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 34,
+      "return": -12.999999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 35,
+      "return": -13.899999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 36,
+      "return": -13.899999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 37,
+      "return": 4.200000000000001,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 5,
+      "steps": 14
+    },
+    {
+      "episode": 38,
+      "return": -14.799999999999992,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 39,
+      "return": -16.6,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 40,
+      "return": -13.899999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 41,
+      "return": -16.6,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 42,
+      "return": -0.9999999999999929,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 8,
+      "steps": 39
+    },
+    {
+      "episode": 43,
+      "return": -4.599999999999996,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 12,
+      "steps": 39
+    },
+    {
+      "episode": 44,
+      "return": -17.5,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 45,
+      "return": -11.199999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 46,
+      "return": -9.399999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 6,
+      "steps": 40
+    },
+    {
+      "episode": 47,
+      "return": -12.999999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 48,
+      "return": -9.39999999999999,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 6,
+      "steps": 40
+    },
+    {
+      "episode": 49,
+      "return": -12.099999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 50,
+      "return": -11.199999999999996,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 51,
+      "return": -11.199999999999998,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 52,
+      "return": -10.299999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 53,
+      "return": -8.499999999999998,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 5,
+      "steps": 40
+    },
+    {
+      "episode": 54,
+      "return": -11.199999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 55,
+      "return": -16.6,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 56,
+      "return": -8.499999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 5,
+      "steps": 40
+    },
+    {
+      "episode": 57,
+      "return": -12.999999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 58,
+      "return": 1.8000000000000043,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 6,
+      "steps": 29
+    },
+    {
+      "episode": 59,
+      "return": -13.899999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 60,
+      "return": 4.600000000000001,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 4,
+      "steps": 19
+    },
+    {
+      "episode": 61,
+      "return": -18.4,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 16,
+      "steps": 40
+    },
+    {
+      "episode": 62,
+      "return": -10.299999999999997,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 63,
+      "return": -9.399999999999997,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 6,
+      "steps": 40
+    },
+    {
+      "episode": 64,
+      "return": -14.799999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 65,
+      "return": -14.799999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 66,
+      "return": -15.699999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 13,
+      "steps": 40
+    },
+    {
+      "episode": 67,
+      "return": -19.299999999999997,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 17,
+      "steps": 40
+    },
+    {
+      "episode": 68,
+      "return": -16.599999999999998,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 69,
+      "return": 4.300000000000002,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 4,
+      "steps": 22
+    },
+    {
+      "episode": 70,
+      "return": 2.8000000000000034,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 5,
+      "steps": 28
+    },
+    {
+      "episode": 71,
+      "return": -17.500000000000014,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 72,
+      "return": 5.6000000000000005,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 4,
+      "steps": 9
+    },
+    {
+      "episode": 73,
+      "return": -16.600000000000005,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 14,
+      "steps": 40
+    },
+    {
+      "episode": 74,
+      "return": -14.799999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 75,
+      "return": -13.899999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 76,
+      "return": -15.699999999999996,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 13,
+      "steps": 40
+    },
+    {
+      "episode": 77,
+      "return": -13.899999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 78,
+      "return": -17.5,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    },
+    {
+      "episode": 79,
+      "return": -15.699999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 13,
+      "steps": 40
+    },
+    {
+      "episode": 80,
+      "return": 1.300000000000006,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 6,
+      "steps": 34
+    },
+    {
+      "episode": 81,
+      "return": -13.899999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 82,
+      "return": -14.799999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 12,
+      "steps": 40
+    },
+    {
+      "episode": 83,
+      "return": 0.4000000000000057,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 7,
+      "steps": 34
+    },
+    {
+      "episode": 84,
+      "return": -13.899999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 85,
+      "return": -10.299999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 86,
+      "return": -18.4,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 16,
+      "steps": 40
+    },
+    {
+      "episode": 87,
+      "return": -11.199999999999992,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 88,
+      "return": -18.4,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 16,
+      "steps": 40
+    },
+    {
+      "episode": 89,
+      "return": 3.700000000000001,
+      "goal_reached": true,
+      "timeout": false,
+      "invalid_moves": 4,
+      "steps": 28
+    },
+    {
+      "episode": 90,
+      "return": -10.299999999999999,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 7,
+      "steps": 40
+    },
+    {
+      "episode": 91,
+      "return": -12.099999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 92,
+      "return": -13.899999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 11,
+      "steps": 40
+    },
+    {
+      "episode": 93,
+      "return": -7.599999999999991,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 4,
+      "steps": 40
+    },
+    {
+      "episode": 94,
+      "return": -9.399999999999995,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 6,
+      "steps": 40
+    },
+    {
+      "episode": 95,
+      "return": -12.099999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 9,
+      "steps": 40
+    },
+    {
+      "episode": 96,
+      "return": -15.699999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 13,
+      "steps": 40
+    },
+    {
+      "episode": 97,
+      "return": -12.999999999999996,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 10,
+      "steps": 40
+    },
+    {
+      "episode": 98,
+      "return": -11.199999999999994,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 8,
+      "steps": 40
+    },
+    {
+      "episode": 99,
+      "return": -17.499999999999993,
+      "goal_reached": false,
+      "timeout": true,
+      "invalid_moves": 15,
+      "steps": 40
+    }
+  ]
+}

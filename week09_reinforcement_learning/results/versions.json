@@ -1,0 +1,50 @@
+{
+  "python_version": "3.13.1",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "device": "cpu",
+  "packages": {
+    "numpy": "2.5.3",
+    "torch": "2.14.0+cpu",
+    "matplotlib": "3.11.2"
+  },
+  "seeds": {
+    "qlearning_primary": 7,
+    "qlearning_multi_seed": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "random_policy": 7,
+    "no_exploration_study": [
+      7,
+      8
+    ],
+    "dqn_single_primary": 7,
+    "dqn_single_multi_seed": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "dqn_two_robot_primary": 7,
+    "dqn_two_robot_multi_seed": [
+      7,
+      8,
+      9
+    ]
+  },
+  "budgets": {
+    "max_steps_per_episode": 40,
+    "qlearning_episodes": 1500,
+    "qlearning_eps_decay_episodes": 1200,
+    "random_policy_episodes": 100,
+    "dqn_single_env_steps": 12000,
+    "dqn_single_eps_decay_steps": 9600,
+    "dqn_two_robot_env_steps": 60000,
+    "dqn_two_robot_eps_decay_steps": 48000,
+    "dqn_two_robot_larger_budget_steps": null
+  }
+}
