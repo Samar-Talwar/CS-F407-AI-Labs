@@ -8,7 +8,8 @@ dependencies = ["numpy", "matplotlib", "torch"]
 pythonpath = ["."]
 testpaths = ["week01_neural_models", "week02_agents", "week03_search", "week04_logic",
              "week05_transformers_ar", "week06_bayesian_networks_llm",
-             "week07_ar_models_handson", "week08_bayesian_networks"]
+             "week07_ar_models_handson", "week08_bayesian_networks",
+             "week09_reinforcement_learning"]
 addopts = "-q --import-mode=importlib"
 
 [tool.ruff]
