@@ -2,7 +2,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=flat-square&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
-[![Tests: 230+ passing](https://img.shields.io/badge/tests-230%2B%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#)
+[![Tests: 293 passing](https://img.shields.io/badge/tests-293%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Institution: BITS Pilani Goa](https://img.shields.io/badge/BITS%20Pilani-Goa%20Campus-B31B1B?style=flat-square)](https://www.bits-pilani.ac.in/goa/)
 
@@ -14,12 +14,12 @@
 
 ## Executive Summary
 
-A complete, reproducible, from-first-principles implementation of the eight weekly hands-on labs in CS F407. Each week has its own `src/`, `tests/`, `results/` and `CHECKLIST.md`; the root README is a **holistic index only**—it consolidates structure, quality rules and cross-week patterns without duplicating per-week methodology, plots, or raw result keys.
+A complete, reproducible, from-first-principles implementation of the nine weekly hands-on labs in CS F407. Each week has its own `src/`, `tests/`, `results/` and `CHECKLIST.md`; the root README is a **holistic index only**—it consolidates structure, quality rules and cross-week patterns without duplicating per-week methodology, plots, or raw result keys.
 
 | Dimension | Value |
 |---|---|
-| **Weeks covered** | 8 (W1–W8) |
-| **Total pytest cases** | ~230 (collected without execution) |
+| **Weeks covered** | 9 (W1–W9) |
+| **Total pytest cases** | 293 (`--import-mode=importlib`) |
 | **Per-week structure** | `src/` · `tests/` · `results/` · `README.md` · `CHECKLIST.md` · `REPORT.md` |
 | **Quality gates enforced** | Fresh-clone gate · Independent oracle / self-check · Mutation tests · No self-comparison · No unrounded files |
 | **Random / LLM policy** | Every seed explicit; LLM calls behind deterministic `stub/` + optional real backend (Ollama); stub outputs labelled "stub" |
@@ -30,8 +30,8 @@ A complete, reproducible, from-first-principles implementation of the eight week
 
 ```
 CS-F407-AI-Labs/
-├── docs/                  # Lab sheets (W1–W4, W8 PDFs) | Original notebooks (W5–W7) | PROJECT_RULES.md
-├── week01_neural_models/ … week08_bayesian_networks/
+├── docs/                  # Lab sheets (W1–W4, W8–W9 PDFs) | Original notebooks (W5–W7) | PROJECT_RULES.md
+├── week01_neural_models/ … week09_reinforcement_learning/
 │   ├── src/              # Importable modules + CLI entry point reproducing results
 │   ├── tests/            # pytest; every lab claim has a test
 │   ├── results/          # Machine-generated outputs written by CLI (JSON/CSV, full precision)
@@ -81,9 +81,10 @@ flowchart TD
 | 6 | Bayesian Networks + LLM | BN inference + LLM interface | `llm_interface` (stub + optional local Ollama) | LLM outputs labelled stub; real backend skipped when absent |
 | 7 | AR Models (hands-on) | Transformer + RAG + temperature/top-k | `tests/test_transformers_rag.py`; generation metrics | Independent oracle (NumPy / brute-force) in tests |
 | 8 | Bayesian Networks + Markov LM | Plain Python structures; Markov language models | `tests/test_markov_models.py`; probability sums = 1 | No ML library; no pretrained LM |
+| 9 | Reinforcement Learning & Deep RL | Tabular Q-learning, single-robot DQN, two-robot joint DQN | `src/` env/learners/CLI; BFS & VI oracles; 3 mutation tests | NumPy + CPU PyTorch only; no RL library or planner in learner |
 
 > **Cross-week quality patterns (not repeated in any week README):**
-> - **Independent oracle:** W3 (Dijkstra/BFS vs A*), W7 (NumPy reference), W8 (brute-force / hand-checkable values).
+> - **Independent oracle:** W3 (Dijkstra/BFS vs A*), W7 (NumPy reference), W8 (brute-force / hand-checkable values), W9 (BFS & Value Iteration vs Q-learning).
 > - **Mutation test:** every core algorithm has a monkeypatch test that breaks the real module and asserts failure.
 > - **Negative / baseline cases:** impossible input, trivial case, and baseline model each get their own experiment + result file.
 > - **No self-comparison:** equality checks always compare independently computed quantities.
@@ -167,6 +168,7 @@ Every source file begins with:
 | 6 | BN + LLM (notebook) | `week06_bayesian_networks_llm/original/` | ✅ COMPLETE | `week06_bayesian_networks_llm/src/llm_interface.py` |
 | 7 | AR Models (hands-on) | `week07_ar_models_handson/original/` | ✅ COMPLETE | `week07_ar_models_handson/src/` |
 | 8 | BN + Markov LM | `docs/lab_sheets/` PDF | ✅ COMPLETE | `week08_bayesian_networks/src/` |
+| 9 | RL & Deep RL | `docs/lab_sheets/RL_lab_2026.pdf` | ✅ COMPLETE | `week09_reinforcement_learning/src/` |
 
 ---
 

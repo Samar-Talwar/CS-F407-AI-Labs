@@ -100,4 +100,19 @@ Run the generated program on the warehouse problem.
 - Verified all 100 pytest tests pass cleanly.
 - Executed Windows fresh-clone gate and verified full reproducibility.
 
+---
+
+# CS F407 Lab, Week 9 | Author: Samar Talwar | Not licensed for reuse or submission by others.
+**Date**: 2026-11-28
+**Week**: 09
+**Prompt**: Implement Week 9 Reinforcement Learning and Deep RL (`docs/lab_sheets/RL_lab_2026.pdf`) autonomously from the lab sheet using NumPy (tabular Q-learning), CPU PyTorch (DQN and two-robot joint DQN), and Matplotlib (plots), with no RL library and no search/planner/action filter in learner or evaluation code. Follow two-phase ordering (CHECKLIST.md + MDP/Task 2 design in REPORT.md before code), include single-robot and two-robot environments, Task 4/6/7 validation checks, 100-episode random baseline, optional zero-exploration study, multi-seed experiments, additional-start evaluations, independent BFS and Value Iteration test oracles, three real monkeypatch mutation tests, full-precision JSON results, README/REPORT, prompt log in `docs/prompts/week09_prompt.md`, and fresh-clone quality gates.
+
+**What was changed after review**:
+- Added Week 9 source mapping in `docs/PROJECT_RULES.md`, registered `week09_reinforcement_learning` in `pyproject.toml`, and saved full session/task prompts in `docs/prompts/week09_prompt.md`.
+- Wrote `CHECKLIST.md` and Phase 1 MDP/design sections in `REPORT.md` prior to coding.
+- Implemented `src/env.py`, `src/q_learning.py`, `src/dqn.py`, `src/two_robot_env.py`, `src/plotting.py`, and `src/cli.py`.
+- Refined `test_single_robot_all_boundaries_and_obstacles` in `tests/test_week09_rl.py` after the boundary loop hit goal cell `(2, 4)` and confirmed the mutually exclusive `+10` goal reward takes precedence over boundary penalty `-1`.
+- Factored shared single-robot evaluation rollout logic into `src/env.py:rollout_single_robot_policy` to eliminate duplication between Q-learning and DQN evaluation.
+- Verified 22 pytest cases (including BFS/VI oracles and 3 monkeypatch mutation tests), regenerated all 16 JSON files and 6 PNG plots via `python -m week09_reinforcement_learning.src.cli`, and passed the Windows fresh-clone gate.
+
 

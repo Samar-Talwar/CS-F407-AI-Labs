@@ -9,6 +9,7 @@ Reflection Question and Submission item must be addressed.
 ## Sources of truth
 - Weeks 1,2,3,4,8: PDFs in docs/lab_sheets/
   (W1 neur_models_lab_ex, W2 agents_lab, W3 search_lab_ex, W4 logic_lab_ex, W8 BN_lab).
+- Week 9: PDF in docs/lab_sheets/ (W9 RL_lab_2026.pdf).
 - Weeks 5,6,7: the professor's notebooks (.ipynb), saved UNMODIFIED in weekNN_*/original/.
   NEVER edit anything in original/.
 - Before coding a week, read its sheet/notebook fully and write weekNN_*/CHECKLIST.md
