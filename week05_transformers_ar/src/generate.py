@@ -45,11 +45,11 @@ def generate_tokens(
     max_new_tokens: int = 100,
     block_size: int = 32,
     temperature: float = 1.0,
-    seed: int | None = None,
+    seed: int | None = 1337,
+    generator: torch.Generator | None = None,
 ) -> torch.Tensor:
     """Generate tokens autoregressively conditioned on prompt tensor idx of shape (B, T)."""
-    generator = None
-    if seed is not None:
+    if generator is None and seed is not None:
         generator = torch.Generator(device=idx.device).manual_seed(seed)
 
     model.eval()
@@ -84,8 +84,9 @@ def generate_text(
     max_new_tokens: int = 100,
     block_size: int = 32,
     temperature: float = 1.0,
-    seed: int | None = None,
+    seed: int | None = 1337,
     device: str = "cpu",
+    generator: torch.Generator | None = None,
 ) -> str:
     """Generate string continuation from a character prompt."""
     if len(prompt) == 0:
@@ -101,5 +102,6 @@ def generate_text(
         block_size=block_size,
         temperature=temperature,
         seed=seed,
+        generator=generator,
     )
     return tokenizer.decode(generated_ids[0])

@@ -43,9 +43,9 @@ This checklist tracks every concept, mathematical derivation, numerical experime
   - *Satisfied by:* `src/attention.py:MultiHeadAttention`, `CustomMultiHeadAttention`, `results/model_architecture.json`.
 - [x] **Part VII: Transformer Components** (Learned positional embeddings, pre-LN residual connections, LayerNorm mean/variance normalization, position-wise FFN with $4\times$ expansion, composite decoder block).
   - *Satisfied by:* `src/model.py:FeedForward`, `TransformerBlock`.
-- [x] **Part VIII: Building & Training TinyGPT** (Corpus repetition 80x, shifted batch generation $(x_b, y_b)$, complete TinyGPT module, parameter counting breakdown, 180-step AdamW training loop, loss convergence from $\approx 3.37$ to $\approx 0.15$).
+- [x] **Part VIII: Building & Training TinyGPT** (Corpus repetition 80x, shifted batch generation $(x_b, y_b)$, complete TinyGPT module, parameter counting breakdown, 180-step AdamW training loop, loss convergence from $\approx 3.3164$ to $\approx 0.1446$).
   - *Satisfied by:* `src/model.py:TinyGPT`, `src/train.py:train_tiny_gpt()`, `results/training_loss.json`.
-- [x] **Part IX: Autoregressive Generation & Temperature Scaling** (Next-token generation loop, context truncation to `block_size`, temperature scaling $\tau \in \{0.3, 0.7, 1.0, 2.0\}$, entropy/sharpness analysis, prompt continuation).
+- [x] **Part IX: Autoregressive Generation & Temperature Scaling** (Next-token generation loop, context truncation to `block_size`, temperature scaling $\tau \in \{0.3, 0.7, 0.8, 1.0, 2.0\}$, entropy/sharpness analysis, prompt continuation).
   - *Satisfied by:* `src/generate.py:generate_tokens()`, `results/generation_samples.json`.
 - [x] **Common Misconceptions Addressed** (Fixed slicing fallacy, attention weights vs values, Q/K/V sources, causal masking during training, non-parallel AR generation).
   - *Satisfied by:* `week05_transformers_ar/REPORT.md`.
@@ -82,6 +82,9 @@ This checklist tracks every concept, mathematical derivation, numerical experime
   - Generation seed reproducibility (identical seeds yield identical token streams; different seeds differ).
 - [x] **Training Convergence Tests**:
   - 180-step training run achieves significant cross-entropy loss reduction ($\text{loss}_{\text{final}} < 0.5$, $\text{loss}_{\text{initial}} > 3.0$).
+- [x] **CLI Reproducibility & Seed Sensitivity Tests**:
+  - Consecutive CLI subprocess runs (`--results-dir`) emit byte-identical `training_loss.json`, `comparison.json`, and `generation_samples.json` even under differing `PYTHONHASHSEED`.
+  - Different `--seed` values produce distinct `training_loss.json`.
 - [x] **Real Mutation Tests**:
   - Mutation 1: Corrupted causal mask (unmasked / bidirectional attention) caught by causality leakage test.
   - Mutation 2: Missing $\sqrt{d_k}$ attention scaling caught by variance/scale invariant test.

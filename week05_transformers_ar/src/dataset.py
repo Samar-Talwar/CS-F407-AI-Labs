@@ -79,7 +79,7 @@ class BigramModel:
         self,
         start_char: str = "b",
         max_new_tokens: int = 40,
-        seed: int | None = None,
+        seed: int | None = 1337,
         method: str = "sampling",
     ) -> str:
         """Generate text from the bigram model."""
@@ -113,7 +113,8 @@ def get_batch(
     block_size: int = 32,
     batch_size: int = 32,
     device: str = "cpu",
-    seed: int | None = None,
+    seed: int | None = 1337,
+    generator: torch.Generator | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Generate shifted input-target batch pairs (xb, yb) of shape (B, T)."""
     if isinstance(data, str):
@@ -122,8 +123,7 @@ def get_batch(
     else:
         data_tensor = data
 
-    generator = None
-    if seed is not None:
+    if generator is None and seed is not None:
         generator = torch.Generator(device="cpu").manual_seed(seed)
 
     starts = torch.randint(

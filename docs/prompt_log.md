@@ -115,4 +115,18 @@ Run the generated program on the warehouse problem.
 - Factored shared single-robot evaluation rollout logic into `src/env.py:rollout_single_robot_policy` to eliminate duplication between Q-learning and DQN evaluation.
 - Verified 22 pytest cases (including BFS/VI oracles and 3 monkeypatch mutation tests), regenerated all 16 JSON files and 6 PNG plots via `python -m week09_reinforcement_learning.src.cli`, and passed the Windows fresh-clone gate.
 
+---
+
+# CS F407 Lab, Week 5 | Author: Samar Talwar | Not licensed for reuse or submission by others.
+**Date**: 2026-11-28
+**Week**: 05 (and Week 02 timings split)
+**Prompt**: Fix Week 5 CLI reproducibility so two fresh runs of `python -m week05_transformers_ar.src.cli` produce byte-identical `training_loss.json`, `comparison.json`, and `generation_samples.json`, add subprocess determinism/seed-sensitivity tests, separate wall-clock timings to `results/timings.json` where differing keys are wall-clock timing (Week 2), regenerate results, and sync Week 5 docs (`REPORT.md`, `README.md`, `CHECKLIST.md`).
+
+**What was changed after review**:
+- Added `set_deterministic_seed` (Python `random`, NumPy, PyTorch) and `deterministic_algorithms_context` (`torch.use_deterministic_algorithms(True)`) in `week05_transformers_ar/src/train.py`, called at the start of `week05_transformers_ar/src/cli.py:run_all()` BEFORE constructing `TinyGPT` and `CustomMultiHeadAttention` or drawing `torch.randn`.
+- Updated `get_batch`, `generate_tokens`, `generate_text`, `evaluate_loss`, and `train_tiny_gpt` to use dedicated `torch.Generator` objects and explicit default seeds (`1337`) plus distinct per-call generation seeds in `cli.py` and `--seed` / `--results-dir` CLI options.
+- Added subprocess determinism and seed-sensitivity tests in `week05_transformers_ar/tests/test_transformers.py`.
+- Separated Week 2 wall-clock timing keys (`runtime_seconds`, `runtime_ratio_2x_to_orig`) into `week02_agents/results/timings.json` and documented Week 7 `rag_results.json` set-ordering nondeterminism without modifying Week 7.
+- Regenerated Week 5 and Week 2 results and synchronized `REPORT.md`, `README.md`, and `CHECKLIST.md` to exact regenerated figures.
+
 

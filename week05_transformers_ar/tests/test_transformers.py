@@ -3,6 +3,12 @@
 
 from __future__ import annotations
 
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
@@ -294,6 +300,70 @@ def test_cli_results_dir_module_relative(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
     expected = (Path(cli_mod.__file__).resolve().parents[1] / "results").resolve()
     assert cli_mod.RESULTS_DIR.resolve() == expected
+
+
+def test_cli_subprocess_reproducible_byte_identical(tmp_path: Path) -> None:
+    """Two fresh CLI subprocess runs produce byte-identical result artifacts."""
+    dir1 = tmp_path / "run1"
+    dir2 = tmp_path / "run2"
+    repo_root = Path(__file__).resolve().parents[2]
+
+    for idx, out_dir in enumerate((dir1, dir2)):
+        env = os.environ.copy()
+        env["PYTHONHASHSEED"] = str(100 + idx * 777)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "week05_transformers_ar.src.cli",
+                "--results-dir",
+                str(out_dir),
+            ],
+            cwd=repo_root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, f"CLI run {idx + 1} failed:\n{proc.stderr}"
+
+    for filename in ("training_loss.json", "comparison.json", "generation_samples.json"):
+        bytes1 = (dir1 / filename).read_bytes()
+        bytes2 = (dir2 / filename).read_bytes()
+        assert bytes1 == bytes2, f"{filename} differed between two consecutive CLI runs!"
+
+
+def test_cli_subprocess_different_seed_changes_training_loss(tmp_path: Path) -> None:
+    """Changing the CLI --seed changes training_loss.json."""
+    dir1 = tmp_path / "seed1337"
+    dir2 = tmp_path / "seed2026"
+    repo_root = Path(__file__).resolve().parents[2]
+
+    for seed_val, out_dir in ((1337, dir1), (2026, dir2)):
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "week05_transformers_ar.src.cli",
+                "--seed",
+                str(seed_val),
+                "--results-dir",
+                str(out_dir),
+            ],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, f"CLI seed={seed_val} failed:\n{proc.stderr}"
+
+    loss1_bytes = (dir1 / "training_loss.json").read_bytes()
+    loss2_bytes = (dir2 / "training_loss.json").read_bytes()
+    assert loss1_bytes != loss2_bytes, "Different CLI seeds produced identical training_loss.json!"
+
+    loss1 = json.loads(loss1_bytes.decode("utf-8"))
+    loss2 = json.loads(loss2_bytes.decode("utf-8"))
+    assert loss1["initial_loss"] != loss2["initial_loss"]
 
 
 

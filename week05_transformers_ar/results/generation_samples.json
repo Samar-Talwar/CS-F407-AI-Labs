@@ -15,77 +15,77 @@
     {
       "prompt": "baana ",
       "temperature": 0.3,
-      "output": "baana rediction by reducing predictiongerror.\ngeneration repeats n"
+      "output": "baana by model learns from examples.\nattention lets a token loook "
     },
     {
       "prompt": "baana ",
       "temperature": 0.7,
-      "output": "baana rediction by reducing predictiongerror.\ngeneration repeats n"
+      "output": "baana by model les.\na model les a trans nexa token prediction pr p"
     },
     {
       "prompt": "baana ",
       "temperature": 0.8,
-      "output": "baana rediction by reducing predictiongerrn rredior.\ngeneration re"
+      "output": "baana by model learns from examples.\nattention lets a token look a"
     },
     {
       "prompt": "baana ",
       "temperature": 1.0,
-      "output": "baana reducis ton cha by reducing prexatrmnerrmiodexton raiorepeli"
+      "output": "baana model learns es  from examplediats.\na traion by by ducharnge"
     },
     {
       "prompt": "baana ",
       "temperature": 2.0,
-      "output": "baana redus the.\nwe m nedune.\nw t treokerantrekiedin.\nwe tikernfra"
+      "output": "baana rliet mode\neat ey predicts a eon ctciokenge.\ntrngengeprats t"
     },
     {
       "prompt": "attention ",
       "temperature": 0.3,
-      "output": "attention lets tok a entrer prediction rerrepediomer.\ngeration rerepea"
+      "output": "attention lets a token look at earlier tokens.\na transformer predicts "
     },
     {
       "prompt": "attention ",
       "temperature": 0.7,
-      "output": "attention lets tok a learlier token cha na is trmokede.\nain preduction"
+      "output": "attention lets a token look at earlier tokens.\na transformer predicts "
     },
     {
       "prompt": "attention ",
       "temperature": 0.8,
-      "output": "attention lets tok a learliernsf te tok ana erom chain preductre redin"
+      "output": "attention lets a token look at earlier tokens.\na transformer predicts "
     },
     {
       "prompt": "attention ",
       "temperature": 1.0,
-      "output": "attention lets tok a lear fodichamo e.\narns mpromexatrexts.\nwe tion le"
+      "output": "attention lets a token lok at arlier tokens.\na transformer predicts th"
     },
     {
       "prompt": "attention ",
       "temperature": 2.0,
-      "output": "attention erres ts to cym fpredicat nexteoken lmodexearnrleoierkernssi"
+      "output": "attention predledier tucikens.\na trains tokprn b\nsfomom examples.\natte"
     },
     {
       "prompt": "",
       "temperature": 0.3,
-      "output": "\ngeneration repeats next token prediction.\n\n\nto learn is to c"
+      "output": "\nattention lets a token look at earlier tokens.\na transformer"
     },
     {
       "prompt": "",
       "temperature": 0.7,
-      "output": "\ngenextion lets a token a loook at arlier teans.\na trans to n"
+      "output": "\nto learn is to change.\na model learns from examples.\nattenti"
     },
     {
       "prompt": "",
       "temperature": 0.8,
-      "output": "\ngenextion lets a token a loook at arlier teans.\na trans thex"
+      "output": "\nto learn is to change.\na model learns from examples.\nattenti"
     },
     {
       "prompt": "",
       "temperature": 1.0,
-      "output": "\ng model learns from edict tokenns rer prediction.\n\ngeration "
+      "output": "\nwe trains token former predictngects twe thatin by rorlie ie"
     },
     {
       "prompt": "",
       "temperature": 2.0,
-      "output": "\ng moswe ptrwe mpreduner p by pexxts tictkieng\ntioonfokernfri"
+      "output": "\nmcigchage.\ngeatntiel bfriomorm m is.\namodelea aciannnm\nats m"
     }
   ],
   "bigram_generations": {

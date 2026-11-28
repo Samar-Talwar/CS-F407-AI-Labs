@@ -2,7 +2,7 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org/)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=flat-square&logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
-[![Tests: 293 passing](https://img.shields.io/badge/tests-293%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#)
+[![Tests: 295 passing](https://img.shields.io/badge/tests-295%20passing-brightgreen?style=flat-square&logo=pytest&logoColor=white)](#)
 [![PyTorch 2.0+](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Institution: BITS Pilani Goa](https://img.shields.io/badge/BITS%20Pilani-Goa%20Campus-B31B1B?style=flat-square)](https://www.bits-pilani.ac.in/goa/)
 
@@ -19,7 +19,7 @@ A complete, reproducible, from-first-principles implementation of the nine weekl
 | Dimension | Value |
 |---|---|
 | **Weeks covered** | 9 (W1–W9) |
-| **Total pytest cases** | 293 (`--import-mode=importlib`) |
+| **Total pytest cases** | 295 (`--import-mode=importlib`) |
 | **Per-week structure** | `src/` · `tests/` · `results/` · `README.md` · `CHECKLIST.md` · `REPORT.md` |
 | **Quality gates enforced** | Fresh-clone gate · Independent oracle / self-check · Mutation tests · No self-comparison · No unrounded files |
 | **Random / LLM policy** | Every seed explicit; LLM calls behind deterministic `stub/` + optional real backend (Ollama); stub outputs labelled "stub" |

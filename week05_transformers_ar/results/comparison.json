@@ -10,10 +10,10 @@
     "type": "Autoregressive Decoder Transformer",
     "context_length": 32,
     "parameters": 60313,
-    "initial_loss": 3.384800672531128,
-    "final_loss": 0.15983280539512634,
+    "initial_loss": 3.31636118888855,
+    "final_loss": 0.1446283757686615,
     "generates_coherent_sentences": true,
-    "verbatim_sentence_match_rate": 0.16666666666666666
+    "verbatim_sentence_match_rate": 0.6666666666666666
   },
   "corpus_metrics": {
     "bigram_loss": 1.6013144048998245,

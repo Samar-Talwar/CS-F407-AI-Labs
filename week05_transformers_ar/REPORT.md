@@ -165,21 +165,21 @@ TinyGPT was trained on the repeated canonical corpus for 180 iterations using Ad
 
 | Step | Evaluation Loss | Notes / Training Stage |
 | :--- | :--- | :--- |
-| **0** | 3.384801 | Random initialization ($\approx \ln 25 = 3.2189$) |
-| **20** | 2.061595 | Rapid character frequency and bigram acquisition |
-| **40** | 1.617704 | Matching baseline bigram loss ($1.6013$) |
-| **60** | 1.284008 | Acquiring multi-character token sequences |
-| **80** | 0.900996 | Resolving phrase-level syntax |
-| **100** | 0.587539 | Learning sentence beginnings and transitions |
-| **120** | 0.345517 | Long-range context stabilization |
-| **140** | 0.257031 | Fine-grained punctuation and ending structure |
-| **160** | 0.178116 | High-confidence sentence reproduction |
-| **180** | **0.159833** | Fully converged ($>95.2\%$ loss reduction) |
+| **0** | 3.316361 | Random initialization ($\approx \ln 25 = 3.2189$) |
+| **20** | 2.072130 | Rapid character frequency and bigram acquisition |
+| **40** | 1.619727 | Matching baseline bigram loss ($1.6013$) |
+| **60** | 1.222788 | Acquiring multi-character token sequences |
+| **80** | 0.752864 | Resolving phrase-level syntax |
+| **100** | 0.412200 | Learning sentence beginnings and transitions |
+| **120** | 0.269622 | Long-range context stabilization |
+| **140** | 0.179183 | Fine-grained punctuation and ending structure |
+| **160** | 0.150909 | High-confidence sentence reproduction |
+| **180** | **0.144628** | Fully converged ($>95.6\%$ loss reduction) |
 
-- **Initial Loss:** 3.3848
-- **Final Loss:** 0.1598
-- **First-10 Step Mean Loss:** 2.8162
-- **Last-10 Step Mean Loss:** 0.1586
+- **Initial Loss:** 3.3164
+- **Final Loss:** 0.1446
+- **First-10 Step Mean Loss:** 2.7971
+- **Last-10 Step Mean Loss:** 0.1459
 
 ---
 
@@ -189,11 +189,11 @@ We evaluated autoregressive generation across temperatures $\tau \in \{0.3, 0.7,
 
 | Temperature ($\tau$) | Sample Continuation (Prompt: `""`) | Qualitative Characteristics |
 | :--- | :--- | :--- |
-| **0.3** | `\ngeneration repeats next token prediction.\n\n\nto learn is to c` | Highly deterministic, exact grammatical corpus sentence reconstruction. |
-| **0.7** | `\ngenextion lets a token a loook at arlier teans.\na trans to n` | Coherent, minor stochastic character substitutions. |
-| **0.8** | `\ngenextion lets a token a loook at arlier teans.\na trans thex` | Moderate creativity with slight syntactic degradation. |
-| **1.0** | `\ng model learns from edict tokenns rer prediction.\n\ngeration ` | High variance, frequent non-words and spelling splices. |
-| **2.0** | `\ng moswe ptrwe mpreduner p by pexxts tictkieng\ntioonfokernfri` | Near-uniform entropy; complete breakdown into character noise. |
+| **0.3** | `\nattention lets a token look at earlier tokens.\na transformer` | Highly deterministic, exact grammatical corpus sentence reconstruction. |
+| **0.7** | `\nto learn is to change.\na model learns from examples.\nattenti` | Coherent, exact corpus sentence reconstruction from start of corpus. |
+| **0.8** | `\nto learn is to change.\na model learns from examples.\nattenti` | Coherent sentence generation preserving corpus syntax. |
+| **1.0** | `\nwe trains token former predictngects twe thatin by rorlie ie` | High variance, frequent non-words and spelling splices. |
+| **2.0** | `\nmcigchage.\ngeatntiel bfriomorm m is.\namodelea aciannnm\nats m` | Near-uniform entropy; complete breakdown into character noise. |
 
 ---
 
@@ -205,9 +205,9 @@ From `results/comparison.json`:
 | **Architecture** | First-order counting table $P(x_t \mid x_{t-1})$ | 2-Layer Decoder Transformer |
 | **Context Length ($T$)** | 1 character | 32 characters |
 | **Trainable Parameters** | 625 ($25 \times 25$) | 60,313 |
-| **Cross-Entropy Loss** | 1.6013 | 0.1598 |
+| **Cross-Entropy Loss** | 1.6013 | 0.1446 |
 | **Syntactic Coherence** | False (degenerate repeating loops, e.g. `by token token token...`) | True (coherent grammatical sentences) |
-| **Verbatim Sentence Recall** | 0.00% | High (>16.7% exact matching on short sampled prompts) |
+| **Verbatim Sentence Recall** | 0.00% | High (66.7% exact matching on short sampled prompts) |
 
 ---
 
@@ -236,7 +236,7 @@ From `results/comparison.json`:
 ### Reflection 1: Self-Attention vs. N-Gram Contextual Capacity
 **Question:** *Why does self-attention enable capturing long-range dependencies that N-gram models fundamentally fail on?*  
 **Answer:**  
-Self-attention enables capturing arbitrary long-range dependencies by computing content-dependent pairwise affinity scores $\alpha_{ij} \propto q_i^\top k_j$ across the entire context window in $O(1)$ path length, allowing direct information routing between distant tokens without passing through intermediate states. In contrast, fixed $N$-gram language models suffer from combinatorial parameter explosion requiring $|\mathcal{V}|^N$ entries, which becomes physically intractable for long contexts (for $|\mathcal{V}|=25$ and $N=32$, requiring $\approx 5.4 \times 10^{44}$ parameters). While the baseline bigram model with 625 parameters plateaued at a training cross-entropy loss of $1.6013$ (`results/comparison.json`, `bigram_model.training_loss`), the 60,313-parameter TinyGPT architecture with context length $T=32$ successfully converged to a final loss of $0.1598$ (`results/comparison.json`, `tiny_gpt.final_loss`). Furthermore, embedding continuous representations allows transformers to generalize across novel semantic contexts, avoiding the catastrophic zero-probability sparsity that invalidates unseen $N$-gram prefixes.
+Self-attention enables capturing arbitrary long-range dependencies by computing content-dependent pairwise affinity scores $\alpha_{ij} \propto q_i^\top k_j$ across the entire context window in $O(1)$ path length, allowing direct information routing between distant tokens without passing through intermediate states. In contrast, fixed $N$-gram language models suffer from combinatorial parameter explosion requiring $|\mathcal{V}|^N$ entries, which becomes physically intractable for long contexts (for $|\mathcal{V}|=25$ and $N=32$, requiring $\approx 5.4 \times 10^{44}$ parameters). While the baseline bigram model with 625 parameters plateaued at a training cross-entropy loss of $1.6013$ (`results/comparison.json`, `bigram_model.training_loss`), the 60,313-parameter TinyGPT architecture with context length $T=32$ successfully converged to a final loss of $0.1446$ (`results/comparison.json`, `tiny_gpt.final_loss`). Furthermore, embedding continuous representations allows transformers to generalize across novel semantic contexts, avoiding the catastrophic zero-probability sparsity that invalidates unseen $N$-gram prefixes.
 
 ---
 
@@ -256,14 +256,15 @@ Temperature scaling modulates the sharpness of the categorical probability distr
 
 ## 6. Verification Suite & Mutation Testing Summary
 
-The test suite in `week05_transformers_ar/tests/test_transformers.py` contains 15 automated test cases:
+The test suite in `week05_transformers_ar/tests/test_transformers.py` contains 17 automated test cases:
 1. **NumPy vs. PyTorch Oracle:** Verified that `causal_self_attention_numpy` and PyTorch `Head` produce identical attention weights and output tensors on shared fixed weights ($< 10^{-6}$ error).
 2. **Analytical Parameter Oracle:** Verified that `TinyGPT.count_parameters()` matches the 60,313 analytical derivation.
 3. **Causal Invariance Test:** Mutating future tokens in input sequences verified zero change in prefix logits ($< 10^{-6}$ absolute deviation).
 4. **Attention Score Variance Scaling Test:** Verified that $\sigma(q^\top k / \sqrt{d})$ stays near $1.0$ across head dimensions.
 5. **Temperature & Entropy Invariant Tests:** Verified strict monotonic entropy growth with increasing $\tau$ and deterministic argmax at $\tau \le 10^{-6}$.
-6. **Training Convergence Test:** Verified that 180 steps of AdamW drops cross-entropy loss from $>3.0$ to $<0.50$ (empirical result: $0.1598$).
-7. **Real Module Monkeypatch Mutation Tests:**
+6. **Training Convergence Test:** Verified that 180 steps of AdamW drops cross-entropy loss from $>3.0$ to $<0.50$ (empirical result: $0.1446$).
+7. **CLI Subprocess Reproducibility & Seed Sensitivity Tests:** Verified that two consecutive CLI subprocess runs (even under different `PYTHONHASHSEED` values) emit byte-identical `training_loss.json`, `comparison.json`, and `generation_samples.json`, and that changing `--seed` changes `training_loss.json`.
+8. **Real Module Monkeypatch Mutation Tests:**
    - *Mutation 1 (Corrupted Unmasked Attention):* Monkeypatching `Head.forward` to remove the causal mask fails the future-leakage test ($> 10^{-4}$ deviation).
    - *Mutation 2 (Missing $\sqrt{d_k}$ Scaling):* Monkeypatching `Head.forward` to remove scaling fails the variance scaling assertion ($\sigma_{\text{unscaled}} > 2.0 \times \sigma_{\text{scaled}}$).
    - *Mutation 3 (Broken Residual Connection):* Monkeypatching `TransformerBlock.forward` to omit $x + \text{sa}(x)$ fails the residual pass-through identity test.

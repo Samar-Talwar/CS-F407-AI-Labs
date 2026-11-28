@@ -40,7 +40,7 @@ week05_transformers_ar/
 │   ├── metrics.py                # Analytical parameter breakdown, variance scaling, bigram comparisons
 │   └── cli.py                    # Complete execution reproducing all 5 JSON result artifacts
 ├── tests/
-│   └── test_transformers.py     # 15 automated test cases: oracles, invariants, mutations, training
+│   └── test_transformers.py     # 17 automated test cases: oracles, invariants, mutations, training, CLI determinism
 ├── results/                      # Unrounded machine-generated outputs
 │   ├── model_architecture.json   # Parameter tables, analytical breakdown (60,313), custom MHA demo
 │   ├── attention_analysis.json   # Dot product variance vs sqrt(d), scaled vs unscaled std, causal demo
@@ -88,11 +88,11 @@ Empirical standard deviation of dot products $q^\top k$ for $q, k \sim \mathcal{
 | **512** | 22.655445 | 22.627417 | 1.001239 |
 
 ### 3. Training Convergence (180 Steps, $\text{lr}=3\times 10^{-3}$)
-- **Initial Loss:** 3.3848 (Step 0)
-- **Final Loss:** 0.1598 (Step 180)
-- **First-10 Average Loss:** 2.8162
-- **Last-10 Average Loss:** 0.1586
-- **Total Loss Reduction:** >95.2% cross-entropy drop.
+- **Initial Loss:** 3.3164 (Step 0)
+- **Final Loss:** 0.1446 (Step 180)
+- **First-10 Average Loss:** 2.7971
+- **Last-10 Average Loss:** 0.1459
+- **Total Loss Reduction:** >95.6% cross-entropy drop.
 
 ### 4. Bigram Baseline vs. TinyGPT
 
@@ -101,14 +101,14 @@ Empirical standard deviation of dot products $q^\top k$ for $q, k \sim \mathcal{
 | **Model Type** | Counting $P(x_t \mid x_{t-1})$ CPT | Multi-layer Self-Attention LM |
 | **Context Window ($T$)** | 1 character | 32 characters |
 | **Parameters** | 625 ($25^2$) | 60,313 |
-| **Corpus Loss** | 1.6013 | 0.1598 |
+| **Corpus Loss** | 1.6013 | 0.1446 |
 | **Coherent Sentences** | False (degenerate loops / gibberish) | True (syntactically valid corpus sentences) |
 
 ---
 
 ## Test Suite Summary
 
-The 15 automated test cases in `week05_transformers_ar/tests/test_transformers.py` enforce:
+The 17 automated test cases in `week05_transformers_ar/tests/test_transformers.py` enforce:
 1. **NumPy vs. PyTorch Oracle:** Strict output and attention weight equivalence between NumPy oracle and PyTorch `Head`.
 2. **Analytical Parameter Count Oracle:** Exact equality between mathematical count and PyTorch parameter inspection (60,313).
 3. **Causal Invariance:** Future token modifications leave prior token representations strictly unchanged ($< 10^{-6}$ diff).
@@ -116,7 +116,8 @@ The 15 automated test cases in `week05_transformers_ar/tests/test_transformers.p
 5. **Temperature & Softmax Invariants:** $\tau \to 0$ produces greedy argmax; higher $\tau$ increases entropy.
 6. **Autoregressive Generation Invariants:** Proper context truncation and deterministic seed reproducibility.
 7. **Convergence Assertion:** 180 steps of AdamW drops loss from $>3.0$ to $<0.50$.
-8. **Three Real Monkeypatch Mutation Tests:**
+8. **CLI Determinism & Seed Sensitivity:** Two consecutive CLI subprocess runs produce byte-identical `training_loss.json`, `comparison.json`, and `generation_samples.json`; varying `--seed` alters `training_loss.json`.
+9. **Three Real Monkeypatch Mutation Tests:**
    - *Mutation 1 (Unmasked Causal Attention):* Caught by future-leakage test.
    - *Mutation 2 (Missing $1/\sqrt{d_k}$ Scaling):* Caught by variance explosion test.
    - *Mutation 3 (Broken Residual Connection):* Caught by residual bypass test.
